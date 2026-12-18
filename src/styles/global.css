@@ -1,0 +1,147 @@
+:root {
+  color-scheme: light dark;
+
+  --font-display: 'Lora', Georgia, serif;
+  --font-ui: 'Source Sans 3', 'Segoe UI', sans-serif;
+
+  --c-bg-1: #f7f1ea;
+  --c-bg-2: #f0dcc8;
+  --c-bg-3: #e8cfc4;
+  --c-bg-4: #d9b3a8;
+  --c-ink: #2a3140;
+  --c-muted: #5c6575;
+  --c-surface: rgba(255, 252, 249, 0.72);
+  --c-border: rgba(42, 49, 64, 0.12);
+  --c-accent: #6b7a8f;
+
+  --page-bg: linear-gradient(
+    155deg,
+    var(--c-bg-1) 0%,
+    var(--c-bg-2) 42%,
+    var(--c-bg-3) 78%,
+    #edd6cb 100%
+  );
+  --glow: radial-gradient(
+    ellipse 70% 55% at 50% 0%,
+    rgba(255, 248, 240, 0.65) 0%,
+    transparent 70%
+  );
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+  --space: clamp(1rem, 3vw, 2rem);
+  --max: 42rem;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --c-bg-1: #141820;
+    --c-bg-2: #1c222e;
+    --c-bg-3: #232a38;
+    --c-bg-4: #2e3648;
+    --c-ink: #e8edf5;
+    --c-muted: #9aa3b5;
+    --c-surface: rgba(28, 34, 46, 0.88);
+    --c-border: rgba(232, 237, 245, 0.12);
+    --c-accent: #8b9bb3;
+
+    --page-bg: linear-gradient(165deg, #12161e 0%, #1a2030 55%, #161c28 100%);
+    --glow: radial-gradient(
+      ellipse 60% 45% at 50% -10%,
+      rgba(139, 155, 179, 0.18) 0%,
+      transparent 65%
+    );
+  }
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  min-height: 100%;
+  font-family: var(--font-ui);
+  font-weight: 400;
+  color: var(--c-ink);
+  background: var(--page-bg);
+  background-attachment: fixed;
+  line-height: 1.5;
+  -webkit-font-smoothing: antialiased;
+}
+
+body::before {
+  content: '';
+  position: fixed;
+  inset: 0;
+  background: var(--glow);
+  pointer-events: none;
+  z-index: 0;
+}
+
+#root {
+  position: relative;
+  z-index: 1;
+  min-height: 100vh;
+}
+
+a {
+  color: inherit;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.2em;
+}
+
+a:hover {
+  color: var(--c-accent);
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 3px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+@keyframes fade-rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.75rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@keyframes soft-breathe {
+  0%,
+  100% {
+    opacity: 0.55;
+  }
+  50% {
+    opacity: 0.9;
+  }
+}

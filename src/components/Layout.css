@@ -1,0 +1,52 @@
+.shell {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.shell__header {
+  display: flex;
+  align-items: baseline;
+  justify-content: space-between;
+  gap: 1rem;
+  padding: var(--space);
+  animation: fade-rise 0.7s var(--ease-out) both;
+}
+
+.shell__header--home {
+  position: absolute;
+  inset: 0 0 auto 0;
+  z-index: 2;
+}
+
+.shell__mark {
+  font-family: var(--font-display);
+  font-size: clamp(1.05rem, 2.2vw, 1.25rem);
+  font-weight: 500;
+  letter-spacing: 0.01em;
+  text-decoration: none;
+}
+
+.shell__mark:hover {
+  color: var(--c-ink);
+  opacity: 0.75;
+}
+
+.shell__nav {
+  font-size: 0.95rem;
+  color: var(--c-muted);
+}
+
+.shell__nav a {
+  text-decoration: none;
+}
+
+.shell__nav a:hover {
+  color: var(--c-ink);
+}
+
+.shell__main {
+  flex: 1;
+  display: flex;
+  flex-direction: column;
+}

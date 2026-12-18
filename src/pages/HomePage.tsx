@@ -1,0 +1,20 @@
+import { Link } from 'react-router-dom'
+import { site } from '../site'
+import './HomePage.css'
+
+export function HomePage() {
+  return (
+    <section className="hero" aria-labelledby="site-title">
+      <div className="hero__glow" aria-hidden="true" />
+      <h1 id="site-title" className="hero__title">
+        {site.name}
+      </h1>
+      <p className="hero__line">{site.tagline}</p>
+      <div className="hero__cta">
+        <Link className="hero__link" to="/tools/word-count">
+          word count
+        </Link>
+      </div>
+    </section>
+  )
+}
