@@ -14,6 +14,9 @@ export function HomePage() {
         <Link className="hero__link" to="/tools/word-count">
           word count
         </Link>
+        <Link className="hero__link" to="/tools/soft-sphere">
+          soft sphere
+        </Link>
       </div>
     </section>
   )

@@ -33,6 +33,9 @@
 }
 
 .shell__nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.85rem 1.25rem;
   font-size: 0.95rem;
   color: var(--c-muted);
 }

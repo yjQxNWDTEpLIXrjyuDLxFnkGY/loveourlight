@@ -15,6 +15,7 @@ export function Layout() {
         {!isHome && (
           <nav className="shell__nav" aria-label="tools">
             <Link to="/tools/word-count">word count</Link>
+            <Link to="/tools/soft-sphere">soft sphere</Link>
           </nav>
         )}
       </header>
