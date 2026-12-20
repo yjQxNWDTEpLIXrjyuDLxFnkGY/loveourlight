@@ -1,5 +1,5 @@
 import { Link, Outlet, useLocation } from 'react-router-dom'
-import { site } from '../site'
+import { site, toolPaths } from '../site'
 import './Layout.css'
 
 export function Layout() {
@@ -16,12 +16,18 @@ export function Layout() {
           <nav className="shell__nav" aria-label="tools">
             <Link to="/tools/word-count">word count</Link>
             <Link to="/tools/soft-sphere">soft sphere</Link>
+            <Link to={`/${toolPaths.compoundInterest}`}>compound interest</Link>
           </nav>
         )}
       </header>
       <main className="shell__main">
         <Outlet />
       </main>
+      {!isHome && (
+        <footer className="shell__footer">
+          these tools have been tested but can still make mistakes.
+        </footer>
+      )}
     </div>
   )
 }

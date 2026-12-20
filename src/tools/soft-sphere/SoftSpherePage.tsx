@@ -332,8 +332,8 @@ export function SoftSpherePage() {
   return (
     <div className="ss">
       <header>
-        <h1 className="ss__title">soft sphere</h1>
-        <p className="ss__subtitle">squish and bounce the stress away.</p>
+        <h1 className="tool-heading">soft sphere</h1>
+        <p className="tool-description">squish and bounce the stress away.</p>
       </header>
 
       <canvas

@@ -45,8 +45,8 @@ export function WordCountPage() {
     <div className="wc">
       <header className="wc__head">
         <div>
-          <h1 className="wc__title">word count</h1>
-          <p className="wc__hint">counts stay on this device.</p>
+          <h1 className="tool-heading">word count</h1>
+          <p className="tool-description">counts stay on this device.</p>
         </div>
         <button
           type="button"

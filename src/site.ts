@@ -6,4 +6,5 @@ export const site = {
 export const toolPaths = {
   wordCount: 'tools/word-count',
   softSphere: 'tools/soft-sphere',
+  compoundInterest: 'tools/compound-interest',
 } as const

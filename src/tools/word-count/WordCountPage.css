@@ -16,25 +16,11 @@
   gap: 1rem;
 }
 
-.wc__title {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 500;
-  font-size: clamp(1.6rem, 4vw, 2rem);
-  letter-spacing: -0.02em;
-}
-
-.wc__hint {
-  margin: 0.35rem 0 0;
-  color: var(--c-muted);
-  font-size: 0.95rem;
-}
-
 .wc__settings-btn {
   appearance: none;
   background: transparent;
   border: 1px solid var(--c-border);
-  border-radius: 0.4rem;
+  border-radius: var(--radius-control);
   padding: 0.4rem 0.75rem;
   cursor: pointer;
   color: var(--c-muted);
@@ -54,7 +40,7 @@
   margin: 0;
   padding: 1rem 1.1rem;
   border: 1px solid var(--c-border);
-  border-radius: 0.55rem;
+  border-radius: var(--radius-panel);
   background: var(--c-surface);
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(11rem, 1fr));
@@ -86,7 +72,7 @@
   resize: vertical;
   padding: 1.1rem 1.15rem;
   border: 1px solid var(--c-border);
-  border-radius: 0.55rem;
+  border-radius: var(--radius-panel);
   background: var(--c-surface);
   backdrop-filter: blur(8px);
   line-height: 1.55;

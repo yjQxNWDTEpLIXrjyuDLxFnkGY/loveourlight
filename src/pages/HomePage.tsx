@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { site } from '../site'
+import { site, toolPaths } from '../site'
 import './HomePage.css'
 
 export function HomePage() {
@@ -16,6 +16,9 @@ export function HomePage() {
         </Link>
         <Link className="hero__link" to="/tools/soft-sphere">
           soft sphere
+        </Link>
+        <Link className="hero__link" to={`/${toolPaths.compoundInterest}`}>
+          compound interest
         </Link>
       </div>
     </section>
