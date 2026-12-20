@@ -127,17 +127,6 @@
 
 .compound__calculate {
   width: 100%;
-  padding: 0.65rem 1rem;
-  border: 1px solid transparent;
-  border-radius: var(--radius-control);
-  background: var(--c-ink);
-  color: var(--c-bg-1);
-  font-weight: 650;
-  cursor: pointer;
-}
-
-.compound__calculate:hover {
-  filter: brightness(0.92);
 }
 
 .compound__error {

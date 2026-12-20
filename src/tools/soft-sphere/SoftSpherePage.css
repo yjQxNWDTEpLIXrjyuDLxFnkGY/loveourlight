@@ -73,29 +73,3 @@
   flex-wrap: wrap;
   gap: 0.65rem;
 }
-
-.ss__button {
-  appearance: none;
-  background: transparent;
-  border: 1px solid var(--c-border);
-  border-radius: var(--radius-control);
-  padding: 0.4rem 0.75rem;
-  cursor: pointer;
-  color: var(--c-muted);
-  transition:
-    color 0.2s var(--ease-out),
-    border-color 0.2s var(--ease-out),
-    background 0.2s var(--ease-out);
-}
-
-.ss__button:hover {
-  color: var(--c-ink);
-  border-color: var(--c-accent);
-  background: var(--c-surface);
-}
-
-.ss__button[aria-pressed='true'] {
-  color: var(--c-ink);
-  border-color: var(--c-accent);
-  background: var(--c-bg-3);
-}

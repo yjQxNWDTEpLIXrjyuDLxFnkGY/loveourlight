@@ -370,12 +370,12 @@ export function SoftSpherePage() {
           <span className="ss__val">{gravity}%</span>
         </div>
         <div className="ss__actions">
-          <button type="button" className="ss__button" aria-pressed={oscillating} onClick={toggleOscillation}>
+          <button type="button" className="soft-button" aria-pressed={oscillating} onClick={toggleOscillation}>
             oscillate
           </button>
           <button
             type="button"
-            className="ss__button"
+            className="soft-button"
             onClick={() => setDropKey((k) => k + 1)}
           >
             drop again

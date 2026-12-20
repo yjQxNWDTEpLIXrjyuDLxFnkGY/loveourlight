@@ -11,13 +11,13 @@ export function HomePage() {
       </h1>
       <p className="hero__line">{site.tagline}</p>
       <div className="hero__cta">
-        <Link className="hero__link" to="/tools/word-count">
+        <Link className="soft-button hero__link" to="/tools/word-count">
           word count
         </Link>
-        <Link className="hero__link" to="/tools/soft-sphere">
+        <Link className="soft-button hero__link" to="/tools/soft-sphere">
           soft sphere
         </Link>
-        <Link className="hero__link" to={`/${toolPaths.compoundInterest}`}>
+        <Link className="soft-button hero__link" to={`/${toolPaths.compoundInterest}`}>
           compound interest
         </Link>
       </div>

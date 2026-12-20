@@ -87,7 +87,7 @@ export function CompoundInterestPage() {
     <section className="compound" aria-labelledby="compound-title">
       <header className="compound__intro">
         <h1 id="compound-title" className="tool-heading">compound interest</h1>
-        <p className="tool-description">explore how your balance changes over time.</p>
+        <p className="tool-description">keep your best interests in mind.</p>
       </header>
 
       <div className="compound__layout">
@@ -113,7 +113,13 @@ export function CompoundInterestPage() {
             <p id="compound-status" className="compound__status" role="status">
               {dirty ? 'changes pending. select update projection to recalculate.' : ''}
             </p>
-            <button className="compound__calculate" type="submit" aria-describedby={dirty ? 'compound-status' : undefined}>update projection</button>
+            <button
+              className="soft-button soft-button--primary compound__calculate"
+              type="submit"
+              aria-describedby={dirty ? 'compound-status' : undefined}
+            >
+              update projection
+            </button>
             <p className="compound__error" role="alert">{error}</p>
           </div>
         </form>

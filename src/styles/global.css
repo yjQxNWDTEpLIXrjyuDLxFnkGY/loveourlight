@@ -117,6 +117,107 @@ select {
   outline-offset: 3px;
 }
 
+.soft-button {
+  position: relative;
+  isolation: isolate;
+  display: inline-block;
+  max-width: 100%;
+  padding: calc(0.4rem + 1px) calc(0.75rem + 1px);
+  appearance: none;
+  border: 0;
+  border-radius: var(--radius-control);
+  background: transparent;
+  color: var(--c-muted);
+  cursor: pointer;
+  text-align: center;
+  touch-action: manipulation;
+  transition: color 200ms var(--ease-out);
+}
+
+.soft-button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+  border: 1px solid var(--c-border);
+  border-radius: inherit;
+  transform-origin: center;
+  transition:
+    transform 260ms cubic-bezier(0.2, 1.28, 0.38, 1),
+    border-color 200ms var(--ease-out),
+    background-color 200ms var(--ease-out),
+    box-shadow 200ms ease;
+}
+
+.soft-button:is(:hover, :active, [aria-pressed='true']) {
+  color: var(--c-ink);
+}
+
+.soft-button:is(:hover, :active, [aria-pressed='true'])::before {
+  border-color: var(--c-accent);
+  background-color: var(--c-surface);
+}
+
+.soft-button[aria-pressed='true']::before {
+  background-color: var(--c-bg-3);
+}
+
+.soft-button:active::before {
+  transform: scale(1.09, 0.83);
+  transition-duration: 110ms;
+  transition-timing-function: ease-out;
+}
+
+.soft-button--primary {
+  --button-rim: light-dark(#9e767a70, #8b9bb36e);
+  --button-shine: light-dark(#fff8f7, #647893);
+  --button-glow: light-dark(#f6e8e6, #455771);
+  --button-mid: light-dark(#e9d3d2, #35435a);
+  --button-edge: light-dark(#dfc3c4, #232a38);
+  --button-shade: light-dark(#80525b57, #101623a8);
+  --button-bounce: light-dark(#fff5ef85, #8b9bb362);
+  --button-shadow: light-dark(#68474b56, #0d111cbc);
+  --button-inset:
+    inset 0 3px 7px var(--button-shade),
+    inset -2px 0 4px var(--button-shade),
+    inset 0 -1px 2px var(--button-bounce);
+  min-height: 3.25rem;
+  padding: 0.5rem 1.125rem;
+  border-radius: 1.1875rem;
+  color: var(--c-ink);
+  font-weight: 600;
+  line-height: 1.2;
+}
+
+.soft-button--primary::before {
+  border-color: var(--button-rim);
+  background:
+    radial-gradient(ellipse 20% 72% at 103% 51%, var(--button-shade), transparent 93%),
+    radial-gradient(ellipse 43% 46% at 63% 104%, var(--button-bounce), transparent 88%),
+    radial-gradient(ellipse 90% 139% at 29% 16%, var(--button-shine), var(--button-glow) 28%, var(--button-mid) 55%, var(--button-edge) 88%);
+  box-shadow:
+    inset 0 1px 1px var(--button-bounce),
+    inset -2px -2px 4px var(--button-shade),
+    1px 5px 8px -4px var(--button-shadow);
+}
+
+.soft-button--primary:is(:hover, :active)::before {
+  background-color: transparent;
+}
+
+.soft-button--primary:active::before {
+  box-shadow: var(--button-inset);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .soft-button,
+  .soft-button::before,
+  .soft-button:active::before {
+    transition: none;
+  }
+}
+
 .tool-heading {
   margin: 0;
   font-family: var(--font-display);

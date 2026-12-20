@@ -46,11 +46,11 @@ export function WordCountPage() {
       <header className="wc__head">
         <div>
           <h1 className="tool-heading">word count</h1>
-          <p className="tool-description">counts stay on this device.</p>
+          <p className="tool-description">sometimes, it counts.</p>
         </div>
         <button
           type="button"
-          className="wc__settings-btn"
+          className="soft-button"
           aria-expanded={settingsOpen}
           aria-controls={panelId}
           onClick={() => setSettingsOpen((o) => !o)}
