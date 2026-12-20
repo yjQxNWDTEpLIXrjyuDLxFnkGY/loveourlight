@@ -23,13 +23,6 @@
   }
 }
 
-.ss__head {
-  display: flex;
-  align-items: flex-start;
-  justify-content: space-between;
-  gap: 1rem;
-}
-
 .ss__title {
   margin: 0;
   font-family: var(--font-display);
@@ -38,7 +31,7 @@
   letter-spacing: -0.02em;
 }
 
-.ss__hint {
+.ss__subtitle {
   margin: 0.35rem 0 0;
   color: var(--c-muted);
   font-size: 0.95rem;
@@ -66,35 +59,37 @@
 }
 
 .ss__row {
-  display: flex;
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) 2.75rem;
   align-items: center;
   gap: 0.85rem;
-  flex-wrap: wrap;
 }
 
 .ss__row label {
   font-size: 0.95rem;
   color: var(--c-muted);
-  min-width: 4.5rem;
 }
 
 .ss__row input[type='range'] {
-  flex: 1;
-  min-width: 10rem;
+  min-width: 0;
   accent-color: var(--c-accent);
 }
 
 .ss__val {
   font-variant-numeric: tabular-nums;
-  min-width: 2.75rem;
   text-align: right;
   font-size: 0.95rem;
   color: var(--c-muted);
 }
 
-.ss__drop {
+.ss__actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.65rem;
+}
+
+.ss__button {
   appearance: none;
-  margin-left: auto;
   background: transparent;
   border: 1px solid var(--c-border);
   border-radius: 0.4rem;
@@ -107,8 +102,14 @@
     background 0.2s var(--ease-out);
 }
 
-.ss__drop:hover {
+.ss__button:hover {
   color: var(--c-ink);
   border-color: var(--c-accent);
   background: var(--c-surface);
+}
+
+.ss__button[aria-pressed='true'] {
+  color: var(--c-ink);
+  border-color: var(--c-accent);
+  background: var(--c-bg-3);
 }

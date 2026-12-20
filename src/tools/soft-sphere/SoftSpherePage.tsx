@@ -1,4 +1,5 @@
 import { useEffect, useRef, useState } from 'react'
+import { sampleOscillationFrame } from './oscillation'
 import './SoftSpherePage.css'
 
 const W = 800
@@ -13,12 +14,29 @@ export function SoftSpherePage() {
   const canvasRef = useRef<HTMLCanvasElement>(null)
   const softRef = useRef(60)
   const gravRef = useRef(100)
+  const oscillationRef = useRef<{ low: boolean; nextAt: number } | null>(null)
   const [softness, setSoftness] = useState(60)
   const [gravity, setGravity] = useState(100)
   const [dropKey, setDropKey] = useState(0)
+  const [oscillating, setOscillating] = useState(false)
 
-  softRef.current = softness
   gravRef.current = gravity
+
+  function changeSoftness(value: number) {
+    oscillationRef.current = null
+    softRef.current = value
+    setOscillating(false)
+    setSoftness(value)
+  }
+
+  function toggleOscillation() {
+    if (oscillationRef.current) {
+      changeSoftness(softRef.current)
+    } else {
+      oscillationRef.current = { low: true, nextAt: performance.now() }
+      setOscillating(true)
+    }
+  }
 
   useEffect(() => {
     const cv = canvasRef.current
@@ -202,11 +220,6 @@ export function SoftSpherePage() {
       const w = maxX - minX
       const h = maxY - minY
 
-      ctx!.fillStyle = 'rgba(42, 49, 64, 0.14)'
-      ctx!.beginPath()
-      ctx!.ellipse(cx, FLOOR_Y + 8, w * 0.48, 7, 0, 0, Math.PI * 2)
-      ctx!.fill()
-
       const path = new Path2D()
       for (let i = 0; i <= N; i++) {
         const k = i % N
@@ -288,6 +301,15 @@ export function SoftSpherePage() {
       if (!alive) return
       const frame = Math.min((t - last) / 1000, 1 / 30)
       last = t
+
+      const oscillation = oscillationRef.current
+      if (oscillation && t >= oscillation.nextAt) {
+        const { softness, durationMs } = sampleOscillationFrame(oscillation.low)
+        softRef.current = softness
+        setSoftness(softness)
+        oscillationRef.current = { low: !oscillation.low, nextAt: t + durationMs }
+      }
+
       const sub = 12
       for (let i = 0; i < sub; i++) step(frame / sub)
       draw()
@@ -309,11 +331,9 @@ export function SoftSpherePage() {
 
   return (
     <div className="ss">
-      <header className="ss__head">
-        <div>
-          <h1 className="ss__title">soft sphere</h1>
-          <p className="ss__hint">slide the stress sliders.</p>
-        </div>
+      <header>
+        <h1 className="ss__title">soft sphere</h1>
+        <p className="ss__subtitle">squish and bounce the stress away.</p>
       </header>
 
       <canvas
@@ -333,7 +353,7 @@ export function SoftSpherePage() {
             min={0}
             max={100}
             value={softness}
-            onChange={(e) => setSoftness(Number(e.target.value))}
+            onChange={(e) => changeSoftness(Number(e.target.value))}
           />
           <span className="ss__val">{softness}</span>
         </div>
@@ -348,9 +368,14 @@ export function SoftSpherePage() {
             onChange={(e) => setGravity(Number(e.target.value))}
           />
           <span className="ss__val">{gravity}%</span>
+        </div>
+        <div className="ss__actions">
+          <button type="button" className="ss__button" aria-pressed={oscillating} onClick={toggleOscillation}>
+            oscillate
+          </button>
           <button
             type="button"
-            className="ss__drop"
+            className="ss__button"
             onClick={() => setDropKey((k) => k + 1)}
           >
             drop again
