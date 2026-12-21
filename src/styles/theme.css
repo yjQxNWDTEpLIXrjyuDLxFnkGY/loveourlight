@@ -20,7 +20,7 @@
 .wc__input,
 .compound__input,
 .compound__field select,
-.soft-button:not(.hero__link)::before {
+.soft-button::before {
   border-color: var(--edge);
 }
 .wc__input:focus-visible {
@@ -141,20 +141,8 @@ button.soft-button:not(.soft-button--primary):is(:active, [aria-expanded='true']
   .ss__actions {
     margin-top: 6px;
   }
-  .soft-button:not(.soft-button--primary, .hero__link)::before {
+  .soft-button:not(.soft-button--primary)::before {
     inset: 3px 0;
-  }
-  .hero__link {
-    display: inline-flex;
-    align-items: center;
-    padding: 0 4px;
-  }
-  .hero__link::before {
-    inset: 0 4px 8px;
-  }
-  .hero__cta {
-    gap: 5px 20px;
-    margin-top: 1.75rem;
   }
   .shell__nav {
     gap: 2px 18px;
@@ -179,11 +167,6 @@ button.soft-button:not(.soft-button--primary):is(:active, [aria-expanded='true']
     display: grid;
     grid-template-columns: auto auto;
     gap: 0 24px;
-  }
-  .hero__cta {
-    display: grid;
-    grid-template-columns: auto auto;
-    justify-items: center;
   }
 }
 .ss {

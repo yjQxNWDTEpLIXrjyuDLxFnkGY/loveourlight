@@ -11,16 +11,16 @@ export function HomePage() {
       </h1>
       <p className="hero__line">{site.tagline}</p>
       <div className="hero__cta">
-        <Link className="soft-button hero__link" to="/tools/word-count">
+        <Link className="hero__link" to="/tools/word-count">
           word count
         </Link>
-        <Link className="soft-button hero__link" to="/tools/soft-sphere">
+        <Link className="hero__link" to="/tools/soft-sphere">
           soft sphere
         </Link>
-        <Link className="soft-button hero__link" to={`/${toolPaths.compoundInterest}`}>
+        <Link className="hero__link" to={`/${toolPaths.compoundInterest}`}>
           compound interest
         </Link>
-        <Link className="soft-button hero__link" to={`/${toolPaths.mdViewer}`}>
+        <Link className="hero__link" to={`/${toolPaths.mdViewer}`}>
           .md viewer
         </Link>
       </div>
