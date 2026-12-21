@@ -22,7 +22,7 @@ export function Layout() {
           </nav>
         )}
       </header>
-      <main className="shell__main">
+      <main className={`shell__main${isHome ? '' : ' shell__main--tool'}`}>
         <Outlet />
       </main>
       {!isHome && (

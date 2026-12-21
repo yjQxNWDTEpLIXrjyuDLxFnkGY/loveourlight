@@ -163,10 +163,12 @@ select {
   background-color: var(--c-bg-3);
 }
 
-.soft-button:active::before {
-  transform: scale(1.09, 0.83);
-  transition-duration: 110ms;
-  transition-timing-function: ease-out;
+@media (prefers-reduced-motion: no-preference) {
+  .soft-button:active::before {
+    transform: scale(1.09, 0.83);
+    transition-duration: 110ms;
+    transition-timing-function: ease-out;
+  }
 }
 
 .soft-button--standalone {
@@ -212,8 +214,7 @@ select {
 
 @media (prefers-reduced-motion: reduce) {
   .soft-button,
-  .soft-button::before,
-  .soft-button:active::before {
+  .soft-button::before {
     transition: none;
   }
 }

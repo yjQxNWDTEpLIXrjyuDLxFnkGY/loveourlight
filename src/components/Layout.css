@@ -54,6 +54,12 @@
   flex-direction: column;
 }
 
+@media (prefers-reduced-motion: no-preference) {
+  .shell__main--tool > * {
+    animation: fade-rise 300ms var(--ease-out) backwards;
+  }
+}
+
 .shell__footer {
   padding: 0 var(--space) var(--space);
   color: var(--c-muted);

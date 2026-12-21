@@ -79,9 +79,6 @@ button {
   display: inline-flex;
   align-items: center;
 }
-.soft-button:active::before {
-  transform: none;
-}
 button.soft-button:not(.soft-button--standalone):is(:active, [aria-expanded='true'])::before {
   background: var(--c-bg-3);
   border-color: var(--c-accent);
@@ -102,16 +99,10 @@ button.soft-button:not(.soft-button--standalone):is(:active, [aria-expanded='tru
       background-color 150ms ease;
   }
   .shell a:active,
-  button:active,
+  button:not(.soft-button):active,
   .compound__details summary:active {
     scale: 0.975 0.955;
     transition-duration: 75ms;
-  }
-}
-@media (prefers-reduced-motion: reduce) {
-  .soft-button::before,
-  .soft-button:active::before {
-    transition: none;
   }
 }
 @media (any-pointer: coarse), (max-width: 800px) {
