@@ -18,6 +18,7 @@ export function Layout() {
             <Link to="/tools/soft-sphere">soft sphere</Link>
             <Link to={`/${toolPaths.compoundInterest}`}>compound interest</Link>
             <Link to={`/${toolPaths.mdViewer}`}>.md viewer</Link>
+            <Link to={`/${toolPaths.usageLimit}`}>usage limits</Link>
           </nav>
         )}
       </header>

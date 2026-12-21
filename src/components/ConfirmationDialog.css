@@ -1,0 +1,41 @@
+.confirmation-dialog {
+  width: min(23rem, 92vw);
+  margin: auto;
+  padding: 1.5rem;
+  border: 1px solid var(--c-border);
+  border-radius: var(--radius-panel);
+  background: var(--c-bg-1);
+  color: var(--c-ink);
+  box-shadow: 0 1rem 4rem #1811262b;
+  user-select: text;
+  -webkit-user-select: text;
+}
+
+.confirmation-dialog::backdrop {
+  background: #16132466;
+}
+
+.confirmation-dialog h2 {
+  font: 500 1.4rem var(--font-display);
+  margin: 0;
+}
+
+.confirmation-dialog p {
+  margin: 0.6rem 0 1.3rem;
+  color: var(--c-muted);
+  font-weight: 400;
+  overflow-wrap: anywhere;
+}
+
+.confirmation-dialog__actions {
+  display: flex;
+  align-items: center;
+  gap: 0.55rem;
+  flex-wrap: wrap;
+  justify-content: flex-end;
+}
+
+.confirmation-dialog__confirm {
+  color: var(--c-error);
+  font-weight: 600;
+}

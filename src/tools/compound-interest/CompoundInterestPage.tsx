@@ -114,7 +114,7 @@ export function CompoundInterestPage() {
               {dirty ? 'changes pending. select update projection to recalculate.' : ''}
             </p>
             <button
-              className="soft-button soft-button--primary compound__calculate"
+              className="soft-button soft-button--standalone compound__calculate"
               type="submit"
               aria-describedby={dirty ? 'compound-status' : undefined}
             >

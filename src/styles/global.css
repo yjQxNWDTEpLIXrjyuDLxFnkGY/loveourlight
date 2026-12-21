@@ -169,7 +169,7 @@ select {
   transition-timing-function: ease-out;
 }
 
-.soft-button--primary {
+.soft-button--standalone {
   --button-rim: light-dark(#9e767a70, #8b9bb36e);
   --button-shine: light-dark(#fff8f7, #647893);
   --button-glow: light-dark(#f6e8e6, #455771);
@@ -190,7 +190,7 @@ select {
   line-height: 1.2;
 }
 
-.soft-button--primary::before {
+.soft-button--standalone::before {
   border-color: var(--button-rim);
   background:
     radial-gradient(ellipse 20% 72% at 103% 51%, var(--button-shade), transparent 93%),
@@ -202,11 +202,11 @@ select {
     1px 5px 8px -4px var(--button-shadow);
 }
 
-.soft-button--primary:is(:hover:where([data-mouse] *), :active)::before {
+.soft-button--standalone:is(:hover:where([data-mouse] *), :active)::before {
   background-color: transparent;
 }
 
-.soft-button--primary:active::before {
+.soft-button--standalone:active::before {
   box-shadow: var(--button-inset);
 }
 

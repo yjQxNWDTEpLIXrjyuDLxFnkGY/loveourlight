@@ -23,6 +23,9 @@ export function HomePage() {
         <Link className="hero__link" to={`/${toolPaths.mdViewer}`}>
           .md viewer
         </Link>
+        <Link className="hero__link" to={`/${toolPaths.usageLimit}`}>
+          usage limits
+        </Link>
       </div>
     </section>
   )

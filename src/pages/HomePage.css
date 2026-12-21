@@ -120,6 +120,10 @@
   .hero__link {
     width: max-content;
   }
+
+  .hero__link:last-child:nth-child(odd) {
+    grid-column: 1 / -1;
+  }
 }
 
 @media (max-width: 19rem) {

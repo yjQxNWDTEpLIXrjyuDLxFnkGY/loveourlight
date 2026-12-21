@@ -38,7 +38,7 @@
   --ss-wall: var(--canvas-wall);
   --ss-table: var(--canvas-floor);
 }
-.soft-button--primary {
+.soft-button--standalone {
   --button-rim: var(--edge);
   --button-shine: var(--c-bg-1);
   --button-glow: var(--c-bg-2);
@@ -48,7 +48,7 @@
   --button-bounce: var(--halo);
   --button-shadow: #17112444;
 }
-[data-theme='dark'] .soft-button--primary {
+[data-theme='dark'] .soft-button--standalone {
   --button-shine: var(--c-bg-3);
   --button-edge: var(--c-bg-1);
 }
@@ -71,7 +71,7 @@
 button {
   font-weight: 500;
 }
-.soft-button--primary {
+.soft-button--standalone {
   font-weight: 600;
 }
 .shell__mark,
@@ -82,7 +82,7 @@ button {
 .soft-button:active::before {
   transform: none;
 }
-button.soft-button:not(.soft-button--primary):is(:active, [aria-expanded='true'])::before {
+button.soft-button:not(.soft-button--standalone):is(:active, [aria-expanded='true'])::before {
   background: var(--c-bg-3);
   border-color: var(--c-accent);
 }
@@ -141,7 +141,7 @@ button.soft-button:not(.soft-button--primary):is(:active, [aria-expanded='true']
   .ss__actions {
     margin-top: 6px;
   }
-  .soft-button:not(.soft-button--primary)::before {
+  .soft-button:not(.soft-button--standalone)::before {
     inset: 3px 0;
   }
   .shell__nav {
