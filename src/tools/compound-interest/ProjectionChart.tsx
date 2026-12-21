@@ -78,12 +78,11 @@ export function ProjectionChart({ rows, end, showVariance }: ReturnType<typeof p
 
     const observer = new ResizeObserver(draw)
     observer.observe(canvas)
-    const colorScheme = window.matchMedia('(prefers-color-scheme: dark)')
-    colorScheme.addEventListener('change', draw)
+    window.addEventListener('palettechange', draw)
     draw()
     return () => {
       observer.disconnect()
-      colorScheme.removeEventListener('change', draw)
+      window.removeEventListener('palettechange', draw)
     }
   }, [rows, end, showVariance])
 

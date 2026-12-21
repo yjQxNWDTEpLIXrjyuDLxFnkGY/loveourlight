@@ -27,7 +27,7 @@
   text-decoration: none;
 }
 
-.shell__mark:hover {
+.shell__mark:hover:where([data-mouse] *) {
   color: var(--c-ink);
   opacity: 0.75;
 }
@@ -44,7 +44,7 @@
   text-decoration: none;
 }
 
-.shell__nav a:hover {
+.shell__nav a:hover:where([data-mouse] *) {
   color: var(--c-ink);
 }
 

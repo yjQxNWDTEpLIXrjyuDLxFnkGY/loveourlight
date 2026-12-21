@@ -3,6 +3,10 @@ import { createRoot } from 'react-dom/client'
 import { BrowserRouter } from 'react-router-dom'
 import { App } from './App'
 import './styles/global.css'
+import './styles/theme.css'
+import { startTheme } from './styles/theme'
+
+startTheme()
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>

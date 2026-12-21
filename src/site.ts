@@ -4,6 +4,7 @@ export const site = {
 } as const
 
 export const toolPaths = {
+  mdViewer: 'tools/md-viewer',
   wordCount: 'tools/word-count',
   softSphere: 'tools/soft-sphere',
   compoundInterest: 'tools/compound-interest',

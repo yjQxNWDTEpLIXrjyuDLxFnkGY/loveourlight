@@ -17,6 +17,7 @@ export function Layout() {
             <Link to="/tools/word-count">word count</Link>
             <Link to="/tools/soft-sphere">soft sphere</Link>
             <Link to={`/${toolPaths.compoundInterest}`}>compound interest</Link>
+            <Link to={`/${toolPaths.mdViewer}`}>.md viewer</Link>
           </nav>
         )}
       </header>

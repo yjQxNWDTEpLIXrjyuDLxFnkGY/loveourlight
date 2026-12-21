@@ -1,0 +1,210 @@
+:root {
+  --page-bg: radial-gradient(ellipse 90% 130% at 0 0, var(--c-bg-1), var(--c-bg-2) 49%, var(--c-bg-3));
+  --glow: none;
+}
+:root[data-theme='dark'] {
+  --page-bg: radial-gradient(ellipse 90% 130% at 0 0, var(--c-bg-3), var(--c-bg-2) 49%, var(--c-bg-1));
+}
+.hero .hero__glow {
+  background: radial-gradient(circle, var(--halo), transparent 70%);
+}
+.hero__link:hover:where([data-mouse] *),
+.shell__mark:hover:where([data-mouse] *),
+.wc__input::placeholder {
+  opacity: 1;
+}
+.hero__link:hover:where([data-mouse] *),
+.shell__mark:hover:where([data-mouse] *) {
+  color: var(--c-accent);
+}
+.wc__input,
+.compound__input,
+.compound__field select,
+.soft-button:not(.hero__link)::before {
+  border-color: var(--edge);
+}
+.wc__input:focus-visible {
+  outline: 2px solid var(--c-accent);
+  outline-offset: 2px;
+}
+.compound .compound__input:focus-within {
+  border-color: var(--c-accent);
+}
+.compound {
+  --compound-low: var(--line-low);
+  --compound-high: var(--line-high);
+}
+.ss {
+  --ss-wall: var(--canvas-wall);
+  --ss-table: var(--canvas-floor);
+}
+.soft-button--primary {
+  --button-rim: var(--edge);
+  --button-shine: var(--c-bg-1);
+  --button-glow: var(--c-bg-2);
+  --button-mid: var(--c-bg-2);
+  --button-edge: var(--c-bg-3);
+  --button-shade: #37243e33;
+  --button-bounce: var(--halo);
+  --button-shadow: #17112444;
+}
+[data-theme='dark'] .soft-button--primary {
+  --button-shine: var(--c-bg-3);
+  --button-edge: var(--c-bg-1);
+}
+/* Keep controls distinct from copyable descriptions, values and editable fields. */
+:is(
+  button,
+  .shell__mark,
+  .shell__nav a,
+  .hero__link,
+  .wc__check,
+  .ss__row label,
+  .compound__details summary
+) {
+  -webkit-user-select: none;
+  user-select: none;
+  -webkit-tap-highlight-color: transparent;
+}
+.shell__nav a,
+.hero__link,
+button {
+  font-weight: 500;
+}
+.soft-button--primary {
+  font-weight: 600;
+}
+.shell__mark,
+.shell__nav a {
+  display: inline-flex;
+  align-items: center;
+}
+.soft-button:active::before {
+  transform: none;
+}
+button.soft-button:not(.soft-button--primary):is(:active, [aria-expanded='true'])::before {
+  background: var(--c-bg-3);
+  border-color: var(--c-accent);
+}
+.shell a:active,
+.compound__details summary:active,
+.wc__check:active,
+.ss__row label:active {
+  color: var(--c-accent);
+}
+@media (prefers-reduced-motion: no-preference) {
+  .shell a,
+  button,
+  .compound__details summary {
+    transition:
+      scale 220ms var(--ease-out),
+      color 150ms ease,
+      background-color 150ms ease;
+  }
+  .shell a:active,
+  button:active,
+  .compound__details summary:active {
+    scale: 0.975 0.955;
+    transition-duration: 75ms;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .soft-button::before,
+  .soft-button:active::before {
+    transition: none;
+  }
+}
+@media (any-pointer: coarse), (max-width: 800px) {
+  .shell a,
+  button,
+  .wc__check,
+  .ss__row label,
+  .ss__row input[type='range'],
+  .compound__field :is(input, select),
+  .compound__details summary {
+    min-height: 44px;
+    min-width: 44px;
+  }
+  .wc__check,
+  .ss__row label {
+    display: flex;
+    align-items: center;
+  }
+  .wc__settings,
+  .ss__panel {
+    row-gap: 5px;
+  }
+  .ss__row input[type='range'] {
+    width: 100%;
+    margin: 0;
+  }
+  .ss__actions {
+    margin-top: 6px;
+  }
+  .soft-button:not(.soft-button--primary, .hero__link)::before {
+    inset: 3px 0;
+  }
+  .hero__link {
+    display: inline-flex;
+    align-items: center;
+    padding: 0 4px;
+  }
+  .hero__link::before {
+    inset: 0 4px 8px;
+  }
+  .hero__cta {
+    gap: 5px 20px;
+    margin-top: 1.75rem;
+  }
+  .shell__nav {
+    gap: 2px 18px;
+  }
+  .shell__header {
+    padding-block: 10px;
+    align-items: flex-start;
+  }
+  .compound__details summary {
+    padding-block: 11px;
+  }
+  .compound__field select {
+    font-size: 16px;
+  }
+}
+@media (max-width: 600px) {
+  .shell__header {
+    flex-direction: column;
+    gap: 0;
+  }
+  .shell__nav {
+    display: grid;
+    grid-template-columns: auto auto;
+    gap: 0 24px;
+  }
+  .hero__cta {
+    display: grid;
+    grid-template-columns: auto auto;
+    justify-items: center;
+  }
+}
+.ss {
+  --rose-core: #f6e8e6;
+  --rose-edge: #dfc3c4;
+}
+[data-theme='dark'] .ss {
+  --rose-core: #f0dedc;
+  --rose-edge: #c4a6a8;
+}
+
+.ss {
+  --ss-body1: color-mix(in oklab, var(--rose-core) 68%, var(--c-bg-3));
+  --ss-body2: color-mix(in oklab, var(--rose-edge) 65%, var(--c-bg-4));
+}
+[data-theme='dark'] .ss {
+  --ss-body1: color-mix(in oklab, var(--rose-core) 68%, var(--c-accent));
+}
+@media (prefers-reduced-motion: reduce) {
+  #root * {
+    animation: none !important;
+    transition: none !important;
+  }
+}

@@ -87,11 +87,11 @@
   border-width: 0 0 1px;
 }
 
-.hero__link:is(:hover, :active)::before {
+.hero__link:is(:hover:where([data-mouse] *), :active)::before {
   border-color: var(--c-ink);
   background-color: transparent;
 }
 
-.hero__link:hover {
+.hero__link:hover:where([data-mouse] *) {
   opacity: 0.8;
 }

@@ -1,3 +1,4 @@
+import { MarkdownViewer } from './tools/md-viewer/MarkdownViewer'
 import { Route, Routes } from 'react-router-dom'
 import { Layout } from './components/Layout'
 import { HomePage } from './pages/HomePage'
@@ -14,6 +15,7 @@ export function App() {
         <Route path={toolPaths.wordCount} element={<WordCountPage />} />
         <Route path={toolPaths.softSphere} element={<SoftSpherePage />} />
         <Route path={toolPaths.compoundInterest} element={<CompoundInterestPage />} />
+        <Route path={toolPaths.mdViewer} element={<MarkdownViewer />} />
       </Route>
     </Routes>
   )

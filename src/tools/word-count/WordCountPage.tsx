@@ -1,3 +1,4 @@
+import { TextActions } from '../../components/TextActions'
 import { useEffect, useId, useState } from 'react'
 import { countText } from './count'
 import {
@@ -10,6 +11,7 @@ import {
 import './WordCountPage.css'
 
 export function WordCountPage() {
+  const [notice, setNotice] = useState('')
   const [text, setText] = useState('')
   const [settings, setSettings] = useState<WordCountSettings>(DEFAULT_SETTINGS)
   const [settingsOpen, setSettingsOpen] = useState(false)
@@ -57,6 +59,7 @@ export function WordCountPage() {
         >
           settings
         </button>
+        <TextActions inputId="wc-input" value={text} update={setText} setNotice={setNotice} />
       </header>
 
       {settingsOpen && (
@@ -78,7 +81,9 @@ export function WordCountPage() {
       <label className="sr-only" htmlFor="wc-input">
         text to count
       </label>
+      <div className="paste-note" id="wc-notice" role="status">{notice}</div>
       <textarea
+        aria-describedby="wc-notice"
         id="wc-input"
         className="wc__input"
         value={text}

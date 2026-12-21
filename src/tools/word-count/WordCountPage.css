@@ -98,3 +98,7 @@
   color: var(--c-muted);
   letter-spacing: 0.02em;
 }
+
+.wc__head{flex-wrap:wrap;column-gap:.55rem}
+.wc__head>div:first-child{margin-right:auto}
+.wc__head .text-actions{order:1}

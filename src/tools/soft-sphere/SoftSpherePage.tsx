@@ -98,8 +98,10 @@ export function SoftSpherePage() {
       A0 = area()
     }
 
+    let pointer: number | null = null
     function pos(e: PointerEvent) {
       const r = cv!.getBoundingClientRect()
+      if (!r.width || !r.height || !Number.isFinite(e.clientX + e.clientY)) return null
       return {
         x: ((e.clientX - r.left) * W) / r.width,
         y: ((e.clientY - r.top) * H) / r.height,
@@ -107,24 +109,41 @@ export function SoftSpherePage() {
     }
 
     const onDown = (e: PointerEvent) => {
+      if (pointer !== null) return
       const p = pos(e)
-      drag = { x: p.x, y: p.y }
+      if (!p || !cv!.isConnected) return
       cv!.setPointerCapture(e.pointerId)
+      pointer = e.pointerId
+      drag = p
     }
     const onMove = (e: PointerEvent) => {
-      if (!drag) return
+      if (!drag || e.pointerId !== pointer) return
       const p = pos(e)
+      if (!p) return
       drag.x = p.x
       drag.y = p.y
     }
-    const onUp = () => {
+    const release = () => {
+      const id = pointer
+      pointer = null
       drag = null
+      if (id !== null && cv!.hasPointerCapture(id)) cv!.releasePointerCapture(id)
+    }
+    const onUp = (e: PointerEvent) => {
+      if (e.pointerId === pointer) release()
+    }
+    const suspend = () => {
+      release()
+      last = performance.now()
     }
 
     cv.addEventListener('pointerdown', onDown)
     cv.addEventListener('pointermove', onMove)
     cv.addEventListener('pointerup', onUp)
     cv.addEventListener('pointercancel', onUp)
+    cv.addEventListener('lostpointercapture', onUp)
+    window.addEventListener('blur', suspend)
+    document.addEventListener('visibilitychange', suspend)
 
     function floor(i: number) {
       if (py[i] > FLOOR_Y) {
@@ -297,8 +316,36 @@ export function SoftSpherePage() {
       ctx!.stroke(path)
     }
 
+    // Observe the completed frame without modifying any healthy particles.
+    let suspectSeconds = 0
+    function needsDrop(frame: number) {
+      let left = Infinity, right = -Infinity, top = Infinity, bottom = -Infinity
+      for (let i = 0; i < N; i++) {
+        const x = px[i], y = py[i]
+        if (!Number.isFinite(x) || !Number.isFinite(y) ||
+            !Number.isFinite(vx[i]) || !Number.isFinite(vy[i]) ||
+            Math.abs(x) > W * 100 || Math.abs(y) > H * 100) return true
+        left = Math.min(left, x)
+        right = Math.max(right, x)
+        top = Math.min(top, y)
+        bottom = Math.max(bottom, y)
+      }
+      // A high bounce can return naturally. At zero gravity it may stay above the canvas.
+      const outside = right < 0 || left > W || (bottom < 0 && gravRef.current === 0) || top > H
+      const ratio = area() / A0
+      const distorted = ratio < 0.015 || ratio > 9 || right-left > 3*W || bottom-top > 3*H
+      // Ignore deliberate squashing. Count simulated time, never time spent in another tab.
+      suspectSeconds = !drag && (outside || distorted) ? suspectSeconds + frame : 0
+      return suspectSeconds >= 1.5
+    }
+
     function loop(t: number) {
-      if (!alive) return
+      // React can detach the canvas before effect cleanup cancels the last frame.
+      if (!alive || !cv!.isConnected) return
+      if (!Number.isFinite(t) || t <= last) {
+        raf = requestAnimationFrame(loop)
+        return
+      }
       const frame = Math.min((t - last) / 1000, 1 / 30)
       last = t
 
@@ -312,6 +359,11 @@ export function SoftSpherePage() {
 
       const sub = 12
       for (let i = 0; i < sub; i++) step(frame / sub)
+      if (needsDrop(frame)) {
+        release()
+        suspectSeconds = 0
+        init()
+      }
       draw()
       raf = requestAnimationFrame(loop)
     }
@@ -326,6 +378,10 @@ export function SoftSpherePage() {
       cv.removeEventListener('pointermove', onMove)
       cv.removeEventListener('pointerup', onUp)
       cv.removeEventListener('pointercancel', onUp)
+      cv.removeEventListener('lostpointercapture', onUp)
+      window.removeEventListener('blur', suspend)
+      document.removeEventListener('visibilitychange', suspend)
+      release()
     }
   }, [dropKey])
 

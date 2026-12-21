@@ -100,7 +100,7 @@ a {
   text-underline-offset: 0.2em;
 }
 
-a:hover {
+a:hover:where([data-mouse] *) {
   color: var(--c-accent);
 }
 
@@ -150,11 +150,11 @@ select {
     box-shadow 200ms ease;
 }
 
-.soft-button:is(:hover, :active, [aria-pressed='true']) {
+.soft-button:is(:hover:where([data-mouse] *), :active, [aria-pressed='true']) {
   color: var(--c-ink);
 }
 
-.soft-button:is(:hover, :active, [aria-pressed='true'])::before {
+.soft-button:is(:hover:where([data-mouse] *), :active, [aria-pressed='true'])::before {
   border-color: var(--c-accent);
   background-color: var(--c-surface);
 }
@@ -202,7 +202,7 @@ select {
     1px 5px 8px -4px var(--button-shadow);
 }
 
-.soft-button--primary:is(:hover, :active)::before {
+.soft-button--primary:is(:hover:where([data-mouse] *), :active)::before {
   background-color: transparent;
 }
 

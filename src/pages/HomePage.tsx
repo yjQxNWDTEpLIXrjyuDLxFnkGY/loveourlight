@@ -20,6 +20,9 @@ export function HomePage() {
         <Link className="soft-button hero__link" to={`/${toolPaths.compoundInterest}`}>
           compound interest
         </Link>
+        <Link className="soft-button hero__link" to={`/${toolPaths.mdViewer}`}>
+          .md viewer
+        </Link>
       </div>
     </section>
   )
