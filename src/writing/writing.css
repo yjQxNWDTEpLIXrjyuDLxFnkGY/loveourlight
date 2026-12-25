@@ -1,0 +1,54 @@
+.writing-main {
+  width: min(100%, 40rem);
+  margin-inline: auto;
+  padding: clamp(2rem, 9vw, 6rem) var(--space) 4rem;
+  font: 400 clamp(1.0625rem, 2.5vw, 1.1875rem) / 1.8 var(--font-display);
+}
+
+.writing-main h1 {
+  margin: 0;
+  font-size: clamp(2.75rem, 8vw, 4.5rem);
+  font-weight: 500;
+  line-height: 1.05;
+  letter-spacing: -0.035em;
+}
+
+.writing-date {
+  display: block;
+  color: var(--c-muted);
+  font: 400 0.95rem / 1.5 var(--font-ui);
+}
+
+.writing-piece .writing-date {
+  margin: 0.5rem 0 1.75rem;
+}
+
+.writing-piece p {
+  margin: 0 0 1em;
+  white-space: pre-line;
+}
+
+.writing-list {
+  margin: 1.75rem 0 0;
+  padding: 0;
+  list-style: none;
+  border-top: 1px solid var(--c-border);
+}
+
+.writing-list a {
+  display: block;
+  padding-block: 0.9rem;
+  border-bottom: 1px solid var(--c-border);
+  text-decoration: none;
+}
+
+.writing-list__title {
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-color: var(--c-border);
+  text-underline-offset: 0.2em;
+}
+
+.writing-list a:is(:hover:where([data-mouse] *), :focus-visible) .writing-list__title {
+  text-decoration-color: currentColor;
+}

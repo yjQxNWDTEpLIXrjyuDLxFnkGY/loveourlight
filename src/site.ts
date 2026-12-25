@@ -3,6 +3,8 @@ export const site = {
   tagline: 'a little drawer of tools.',
 } as const
 
+export const writingPath = 'writing'
+
 export const toolPaths = {
   mdViewer: 'tools/md-viewer',
   wordCount: 'tools/word-count',

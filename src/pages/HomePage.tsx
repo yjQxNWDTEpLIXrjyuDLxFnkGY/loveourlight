@@ -1,5 +1,5 @@
 import { Link } from 'react-router-dom'
-import { site, toolPaths } from '../site'
+import { site, toolPaths, writingPath } from '../site'
 import './HomePage.css'
 
 export function HomePage() {
@@ -25,6 +25,9 @@ export function HomePage() {
         </Link>
         <Link className="hero__link" to={`/${toolPaths.usageLimit}`}>
           usage limits
+        </Link>
+        <Link className="hero__link" to={`/${writingPath}/`}>
+          writing
         </Link>
       </div>
     </section>
